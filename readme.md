@@ -1,6 +1,6 @@
-# Traveling Salesperson Problem — C++
+# Traveling Salesman Problem — C++
 
-A solver for the Traveling Salesperson Problem (TSP) implemented in C++, created as part of EECS 281 (Data Structures & Algorithms) at the University of Michigan.
+A solver for the Traveling Salesman Problem (TSP) implemented in C++, created as part of EECS 281 (Data Structures & Algorithms) at the University of Michigan.
 
 ## Overview
 
