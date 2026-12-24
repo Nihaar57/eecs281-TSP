@@ -1,30 +1,39 @@
-# Traveling Salesman Problem — C++
+# Traveling Salesman Problem
 
-A solver for the Traveling Salesman Problem (TSP) implemented in C++, created for EECS 281 (Data Structures & Algorithms) at the University of Michigan.
+A solver for the Traveling Salesman Problem (TSP) implemented in C++ for EECS 281 (Data Structures & Algorithms) at the University of Michigan.
 
 ## Overview
 
-Given a set of 2D integer vertices, finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, heuristic TSP, and branch-and-bound optimal TSP.
-
-Vertices are classified into three zones (`LAB`, `DECON`, `OUTER`) based on their coordinates. 
+Given a set of 2D integer vertices, the solver finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, fast heuristic TSP, and optimal branch-and-bound TSP. Vertices are classified into `LAB`, `DECON`, and `OUTER` zones based on their coordinates. MST mode has additional constraints: you may only travel from `LAB` -> `DECON` -> `OUTER` and vice versa. 
 
 ## Modes
 
 | Flag | Mode | Description |
-| --- | --- | --- |
-| `MST` | Minimum Spanning Tree | Prim's algorithm |
-| `FASTTSP` | Fast TSP | Nearest-neighbor tour construction followed by a 2-opt improvement pass |
-| `OPTTSP` | Optimal TSP | Start as `FASTTSP`, then branch-and-bound with MST lower-bound pruning |
+| --- | --- |
+| `MST` | Minimum Spanning Tree | 
+| `FASTTSP` | Fast TSP |
+| `OPTTSP` | Optimal TSP |
 
-## Usage
+## Build & Usage
 
-Build with the `Makefile` (C++17), then pass `-m` / `--mode` (or `-h` / `--help`) and pipe input to `stdin`:
+Build with the `Makefile` (C++17), then pass `-m` / `--mode` (or `-h` / `--help`) and pipe input to `stdin` (`n` followed by `x y` coordinate pairs; outputs total cost to two decimal places plus edges or tour):
 
 ```bash
-./tsp -m MST < example.txt
-./tsp --mode FASTTSP < example.txt
-./tsp -m OPTTSP < example.txt
+make
+./amongus -m MST < example-c.txt
+./amongus --mode FASTTSP < example-c.txt
+./amongus -m OPTTSP < example-c.txt
 ```
+
+## Files
+
+| File | Description |
+| --- | --- |
+| `Vertex.h` | `Vertex` struct definition |
+| `MST.h` / `MST.cpp` | Prim's MST implementation with zone handling |
+| `FASTTSP.h` / `FASTTSP.cpp` | Nearest-neighbor heuristic tour construction with 2-opt improvement pass |
+| `OPTTSP.h` / `OPTTSP.cpp` | Branch-and-bound solver with distance matrix and MST lower bound pruning |
+| `main.cpp` | Command line arguments parsing and output formatting |
 
 ## Examples
 
