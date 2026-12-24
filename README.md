@@ -8,7 +8,7 @@ Given a set of 2D integer vertices, the solver finds a tour visiting every verte
 
 ## Modes
 
-| Flag | Mode | Description |
+| Flag | Description |
 | --- | --- |
 | `MST` | Minimum Spanning Tree | 
 | `FASTTSP` | Fast TSP |
