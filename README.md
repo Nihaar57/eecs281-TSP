@@ -4,7 +4,7 @@ A solver for the Traveling Salesman Problem (TSP) implemented in C++ for EECS 28
 
 ## Overview
 
-Given `n` integer vertices labeled `x,y`, the solver finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, fast heuristic TSP, and optimal branch-and-bound TSP. Vertices are classified into `LAB`, `DECON`, and `OUTER` zones based on their coordinates. MST mode constrains edges to `LAB` ↔ `DECON` ↔ `OUTER` (no direct `LAB`↔`OUTER` connections).
+Given `n` integer vertices labeled `x y`, the solver finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, fast heuristic TSP, and optimal branch-and-bound TSP. Vertices are classified into `LAB`, `DECON`, and `OUTER` zones based on their coordinates. MST mode constrains edges to `LAB` ↔ `DECON` ↔ `OUTER` (no direct `LAB`↔`OUTER` connections).
 
 ## Modes
 
