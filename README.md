@@ -16,7 +16,7 @@ Given `n` integer vertices labeled `x y`, the solver finds a tour visiting every
 
 ## Build & Usage
 
-Build with the `Makefile` (C++17), then pass `-m` / `--mode` (or `-h` / `--help`) and pipe input to `stdin` (`n` followed by `x y` coordinate pairs; outputs total cost to two decimal places plus edges or tour):
+Build with the `Makefile` (C++17), then pass `-m` / `--mode` (or `-h` / `--help`) and pipe input to `stdin`. 
 
 ```bash
 make
