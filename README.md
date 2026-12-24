@@ -10,7 +10,7 @@ Given `n` integer vertices labeled `x y`, the solver finds a tour visiting every
 - `DECON`: `x <= 0` and `y <= 0` (excluding `LAB` coordinates)
 - `OUTER`: `x > 0` or `y > 0` (all remaining points)
 
-In `MST` mode, valid connections are `LAB`↔`DECON`↔`OUTER` (`LAB`↔`OUTER` connections are forbidden). 
+In `MST` mode only, valid connections are `LAB`↔`DECON`↔`OUTER` (`LAB`↔`OUTER` connections are forbidden). 
 
 ## Modes
 
@@ -31,7 +31,7 @@ make
 ./amongus -m OPTTSP < example-c.txt
 ```
 
-Input file begins with `n` followed by `x y` coordinate pairs. Output begins with total cost of tour; `MST` mode follows with visited vertices, `FASTTSP` and `OPTTSP` follow with vertex indices in the order of visitation. 
+Input file begins with `n` followed by `x y` coordinate pairs. Output begins with total cost; `MST` mode follows by printing undirected edges, `FASTTSP` and `OPTTSP` follow by printing vertex indices in the order of visitation. 
 
 
 ## Files
