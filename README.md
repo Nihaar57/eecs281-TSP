@@ -4,7 +4,7 @@ A solver for the Traveling Salesman Problem (TSP) implemented in C++ for EECS 28
 
 ## Overview
 
-Given a set of 2D integer vertices, the solver finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, fast heuristic TSP, and optimal branch-and-bound TSP. Vertices are classified into `LAB`, `DECON`, and `OUTER` zones based on their coordinates. MST mode constrains edges to `LAB` ↔ `DECON` ↔ `OUTER` (no direct `LAB`–`OUTER` connections).
+Given a set of 2D integer vertices, the solver finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, fast heuristic TSP, and optimal branch-and-bound TSP. Vertices are classified into `LAB`, `DECON`, and `OUTER` zones based on their coordinates. MST mode constrains edges to `LAB` ↔ `DECON` ↔ `OUTER` (no direct `LAB`↔`OUTER` connections).
 
 ## Modes
 
@@ -31,8 +31,8 @@ make
 | --- | --- |
 | `Vertex.h` | `Vertex` struct definition |
 | `MST.h` / `MST.cpp` | Prim's MST implementation with zone handling |
-| `FASTTSP.h` / `FASTTSP.cpp` | Nearest-neighbor heuristic tour construction with 2-opt improvement pass |
-| `OPTTSP.h` / `OPTTSP.cpp` | Branch-and-bound solver with distance matrix and MST lower bound pruning |
+| `FASTTSP.h` / `FASTTSP.cpp` | Nearest-neighbor heuristic tour construction with a 2-opt improvement pass |
+| `OPTTSP.h` / `OPTTSP.cpp` | Branch-and-bound solver with a distance matrix and MST lower-bound pruning |
 | `main.cpp` | Command line arguments parsing and output formatting |
 
 ## Examples
