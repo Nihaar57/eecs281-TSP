@@ -1,41 +1,34 @@
 # Traveling Salesman Problem — C++
 
-A solver for the Traveling Salesman Problem (TSP) implemented in C++, created as part of EECS 281 (Data Structures & Algorithms) at the University of Michigan.
+A solver for the Traveling Salesman Problem (TSP) implemented in C++, created for EECS 281 (Data Structures & Algorithms) at the University of Michigan.
 
 ## Overview
 
-Given a set of 2D vertices, finds the shortest route that visits every vertex exactly once and returns to the start. Supports three modes: minimum spanning tree, fast heuristic TSP, and optimal TSP with branch-and-bound.
+Given a set of 2D integer vertices, finds a tour visiting every vertex and returning to the start. It supports three modes: minimum spanning tree, heuristic TSP, and branch-and-bound optimal TSP.
 
-Vertices are divided into three zones with connectivity constraints (LAB, DECON, OUTER), based on their coordinates.
+Vertices are classified into three zones (`LAB`, `DECON`, `OUTER`) based on their coordinates. 
 
 ## Modes
 
 | Flag | Mode | Description |
-|------|------|-------------|
-| `MST` | Minimum Spanning Tree | Prim's algorithm; lower bound on TSP cost |
-| `FASTTSP` | Fast TSP | Nearest-neighbor heuristic + 2-opt improvement |
-| `OPTTSP` | Optimal TSP | Branch-and-bound with MST lower bound pruning |
+| --- | --- | --- |
+| `MST` | Minimum Spanning Tree | Prim's algorithm |
+| `FASTTSP` | Fast TSP | Nearest-neighbor tour construction followed by a 2-opt improvement pass |
+| `OPTTSP` | Optimal TSP | Start as `FASTTSP`, then branch-and-bound with MST lower-bound pruning |
 
 ## Usage
 
+Build with the `Makefile` (C++17), then pass `-m` / `--mode` (or `-h` / `--help`) and pipe input to `stdin`:
+
+```bash
+./tsp -m MST < example.txt
+./tsp --mode FASTTSP < example.txt
+./tsp -m OPTTSP < example.txt
 ```
-./tsp -m <MST|FASTTSP|OPTTSP>
-```
 
-Input is read from stdin: first line is the number of vertices, followed by one `x y` coordinate pair per line.
+## Examples
 
-## Files
-
-| File | Description |
-|------|-------------|
-| `main.cpp` | Argument parsing and input reading |
-| `Vertex.h` | Vertex struct, distance functions, zone logic |
-| `MST.cpp` | Prim's MST implementation |
-| `FASTTSP.cpp` | Nearest-neighbor + 2-opt TSP heuristic |
-| `OPTTSP.cpp` | Branch-and-bound optimal TSP solver |
-
-## Tools
-
-- **Language:** C++17
-- **Build:** Makefile
-- **IDE:** VS Code
+| Input | `MST` Output | `FASTTSP` Output | `OPTTSP` Output |
+| --- | --- | --- | --- |
+| [`example-c.txt`](example-c.txt) | [`example-c-MST-out.txt`](example-c-MST-out.txt) | [`example-c-FASTTSP-out.txt`](example-c-FASTTSP-out.txt) | [`example-c-OPTTSP-out.txt`](example-c-OPTTSP-out.txt) |
+| [`example-d.txt`](example-d.txt) | [`example-d-MST-out.txt`](example-d-MST-out.txt) | [`example-d-FASTTSP-out.txt`](example-d-FASTTSP-out.txt) | [`example-d-OPTTSP-out.txt`](example-d-OPTTSP-out.txt) |
